@@ -9,7 +9,7 @@ import { sha512 } from "@noble/hashes/sha512";
 export async function POST(req) {
     try {
         const body = await req.json();
-        const { username, mnemonic, password } = body;
+        const { mnemonic, username, password} = body;
 
         const user = await db.user.findUnique({ where: { username } });
         if (!user) {
@@ -28,7 +28,6 @@ export async function POST(req) {
         const publicKey = await ed.getPublicKey(privateKey);
         const privateKeyBaseHex = Buffer.from(privateKey).toString("hex");
         const publicKeyBaseHex = Buffer.from(publicKey).toString("hex");
-
         if (user.publicKey !== publicKeyBaseHex) {
             return NextResponse.json({ message: "Mnemonic is incorrect" }, { status: 410 });
         }
